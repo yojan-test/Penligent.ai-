@@ -1,0 +1,17 @@
+2025-08-21 19:55:42,053 - ToolInstaller - INFO - 工具安装器启动
+2025-08-21 19:55:42,053 - ToolInstaller - INFO - 操作系统: darwin
+2025-08-21 19:55:42,053 - ToolInstaller - INFO - 日志文件: /Users/renhaikun/Documents/tools-new/logs/installation_20250821_195542.log
+2025-08-21 19:55:42,054 - ToolInstaller - INFO - 已加载 14 个工具配置
+2025-08-21 19:55:42,054 - ToolInstaller - INFO - 开始安装工具: curl
+2025-08-21 19:55:42,054 - ToolInstaller - INFO - 正在获取 curl 的安装方案
+2025-08-21 19:55:42,056 - ToolInstaller - INFO - 开始执行 curl 的安装命令
+2025-08-21 19:55:42,056 - ToolInstaller - INFO - 主要安装命令: ['brew install curl']
+2025-08-21 19:55:42,056 - ToolInstaller - INFO - 备用安装命令: []
+2025-08-21 19:55:42,056 - ToolInstaller - INFO - 开始尝试主要安装命令: ['brew install curl']
+2025-08-21 19:55:42,057 - ToolInstaller - INFO - 执行主要命令 1/1: brew install curl
+2025-08-21 19:55:44,427 - ToolInstaller - INFO - 命令返回码: 0
+2025-08-21 19:55:44,427 - ToolInstaller - WARNING - 错误输出: Warning: curl 8.15.0 is already installed and up-to-date.
+To reinstall 8.15.0, run:
+  brew reinstall curl
+
+2025-08-21 19:55:44,428 - ToolInstaller - INFO - 主要命令 1 执行成功
