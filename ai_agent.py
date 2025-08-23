@@ -12,31 +12,31 @@ class AIAgent:
         self._init_openai_client()
     
     def _init_openai_client(self):
-        """初始化OpenAI客户端"""
+        """Initialize OpenAI client"""
         if not Config.OPENAI_API_KEY:
-            console.print("[red]错误: 未设置OPENAI_API_KEY环境变量[/red]")
-            console.print("请设置环境变量: export OPENAI_API_KEY='your-api-key'")
+            console.print("[red]Error: OPENAI_API_KEY environment variable not set[/red]")
+            console.print("Please set environment variable: export OPENAI_API_KEY='your-api-key'")
             return
         
         try:
             self.client = openai.OpenAI(api_key=Config.OPENAI_API_KEY)
-            console.print("[green]✓ OpenAI客户端初始化成功[/green]")
+            console.print("[green]✓ OpenAI client initialized successfully[/green]")
         except Exception as e:
-            console.print(f"[red]错误: OpenAI客户端初始化失败 - {e}[/red]")
+            console.print(f"[red]Error: OpenAI client initialization failed - {e}[/red]")
     
     def get_install_plan(self, tool_name, max_retries=3):
-        """获取工具的安装方案，支持重试机制"""
+        """Get tool installation plan with retry mechanism"""
         if not self.client:
-            console.print("[yellow]⚠ OpenAI客户端未初始化，使用默认安装方案[/yellow]")
+            console.print("[yellow]⚠ OpenAI client not initialized, using default installation plan[/yellow]")
             return self._get_default_install_plan(tool_name)
         
-        # 获取工具信息
+        # Get tool information
         tool_info = Config.TOOLS_INFO.get(tool_name, {})
         if not tool_info:
-            console.print(f"[red]错误: 未找到工具 {tool_name} 的信息[/red]")
+            console.print(f"[red]Error: Tool {tool_name} information not found[/red]")
             return None
         
-        # 获取推荐安装命令
+        # Get recommended installation commands
         os_type = Config.OS_TYPE
         if os_type == "darwin":
             recommended_command = tool_info.get("macos", "")
@@ -47,10 +47,10 @@ class AIAgent:
         else:
             recommended_command = ""
         
-        # 重试机制
+        # Retry mechanism
         for attempt in range(1, max_retries + 1):
             try:
-                console.print(f"[blue]正在向AI询问 {tool_name} 的安装方案... (尝试 {attempt}/{max_retries})[/blue]")
+                console.print(f"[blue]Asking AI for {tool_name} installation plan... (attempt {attempt}/{max_retries})[/blue]")
                 
                 prompt = Config.INSTALL_PROMPT_TEMPLATE.format(
                     tool_name=tool_name,
@@ -64,51 +64,51 @@ class AIAgent:
                 response = self.client.chat.completions.create(
                     model=Config.OPENAI_MODEL,
                     messages=[
-                        {"role": "system", "content": "你是一个专业的渗透测试工具安装专家，请提供准确的安装命令和步骤。"},
+                        {"role": "system", "content": "You are a professional penetration testing tool installation expert, please provide accurate installation commands and steps."},
                         {"role": "user", "content": prompt}
                     ],
                     temperature=0.1,
-                    timeout=30  # 30秒超时
+                    timeout=30  # 30 second timeout
                 )
                 
                 content = response.choices[0].message.content
-                console.print(f"[green]✓ AI返回安装方案 (尝试 {attempt})[/green]")
+                console.print(f"[green]✓ AI returned installation plan (attempt {attempt})[/green]")
                 
-                # 尝试解析JSON响应
+                # Try to parse JSON response
                 try:
                     plan = json.loads(content)
-                    # 如果没有验证命令，使用工具信息中的默认命令
+                    # If no verification command, use default command from tool info
                     if not plan.get("verify_command") and tool_info.get("verify_command"):
                         plan["verify_command"] = tool_info["verify_command"]
                     return plan
                 except json.JSONDecodeError:
-                    console.print(f"[yellow]警告: AI返回的不是有效JSON格式 (尝试 {attempt})，尝试提取有用信息[/yellow]")
+                    console.print(f"[yellow]Warning: AI returned invalid JSON format (attempt {attempt})，trying to extract useful information[/yellow]")
                     extracted_plan = self._extract_info_from_text(content, tool_info)
                     if extracted_plan.get("install_commands"):
                         return extracted_plan
-                    # 如果提取失败，继续重试
+                    # If extraction fails, continue retrying
                     continue
                     
             except Exception as e:
-                console.print(f"[yellow]⚠ 尝试 {attempt} 失败: {e}[/yellow]")
+                console.print(f"[yellow]⚠ attempt {attempt} failed: {e}[/yellow]")
                 if attempt < max_retries:
-                    console.print(f"[blue]等待 2 秒后重试...[/blue]")
+                    console.print(f"[blue]Waiting 2 seconds before retry...[/blue]")
                     import time
                     time.sleep(2)
                 else:
-                    console.print(f"[red]✗ 经过 {max_retries} 次尝试后仍然失败[/red]")
+                    console.print(f"[red]✗ After {max_retries} attempts still failed[/red]")
         
-        # 所有重试都失败，使用默认安装方案
-        console.print(f"[yellow]⚠ 使用默认安装方案安装 {tool_name}[/yellow]")
+        # All retries failed, use default installation plan
+        console.print(f"[yellow]⚠ Using default installation plan for {tool_name}[/yellow]")
         return self._get_default_install_plan(tool_name)
     
     def _get_default_install_plan(self, tool_name):
-        """获取默认安装方案"""
+        """Get default installation plan"""
         tool_info = Config.TOOLS_INFO.get(tool_name, {})
         if not tool_info:
             return None
         
-        # 根据操作系统获取默认安装命令
+        # Get default installation commands based on operating system
         os_type = Config.OS_TYPE
         if os_type == "darwin":
             install_commands = [tool_info.get("macos", "")]
@@ -119,36 +119,36 @@ class AIAgent:
         else:
             install_commands = [""]
         
-        # 过滤空命令
+        # Filter empty commands
         install_commands = [cmd for cmd in install_commands if cmd.strip()]
         
         if not install_commands:
-            console.print(f"[red]错误: 没有找到 {tool_name} 的默认安装命令[/red]")
+            console.print(f"[red]Error: No default installation commands found for {tool_name} [/red]")
             return None
         
         return {
             "install_commands": install_commands,
             "verify_command": tool_info.get("verify_command", f"{tool_name} --version"),
-            "description": tool_info.get("description", "渗透测试工具"),
+            "description": tool_info.get("description", "Penetration testing tool"),
             "dependencies": [],
-            "notes": "使用默认安装方案，AI服务不可用",
+            "notes": "Using default installation plan, AI service unavailable",
             "fallback_commands": [],
             "is_default_plan": True
         }
     
     def analyze_error(self, tool_name, error_message, max_retries=3):
-        """分析安装错误并提供解决方案，支持重试机制"""
+        """Analyze installation errors and provide solutions with retry mechanism"""
         if not self.client:
-            console.print("[yellow]⚠ OpenAI客户端未初始化，无法分析错误[/yellow]")
+            console.print("[yellow]⚠ OpenAI client not initialized, unable to analyze error[/yellow]")
             return None
         
-        # 获取工具信息
+        # Get tool information
         tool_info = Config.TOOLS_INFO.get(tool_name, {})
         if not tool_info:
-            console.print(f"[red]错误: 未找到工具 {tool_name} 的信息[/red]")
+            console.print(f"[red]Error: Tool {tool_name} information not found[/red]")
             return None
         
-        # 获取推荐安装命令
+        # Get recommended installation commands
         os_type = Config.OS_TYPE
         if os_type == "darwin":
             recommended_command = tool_info.get("macos", "")
@@ -159,10 +159,10 @@ class AIAgent:
         else:
             recommended_command = ""
         
-        # 重试机制
+        # Retry mechanism
         for attempt in range(1, max_retries + 1):
             try:
-                console.print(f"[blue]正在向AI分析 {tool_name} 的安装错误... (尝试 {attempt}/{max_retries})[/blue]")
+                console.print(f"[blue]Asking AI to analyze {tool_name} installation error... (attempt {attempt}/{max_retries})[/blue]")
                 
                 prompt = Config.ERROR_ANALYSIS_PROMPT.format(
                     tool_name=tool_name,
@@ -176,43 +176,43 @@ class AIAgent:
                 response = self.client.chat.completions.create(
                     model=Config.OPENAI_MODEL,
                     messages=[
-                        {"role": "system", "content": "你是一个专业的渗透测试工具安装专家，请分析错误并提供解决方案。"},
+                        {"role": "system", "content": "You are a professional penetration testing tool installation expert, please analyze errors and provide solutions."},
                         {"role": "user", "content": prompt}
                     ],
                     temperature=0.1,
-                    timeout=30  # 30秒超时
+                    timeout=30  # 30 second timeout
                 )
                 
                 content = response.choices[0].message.content
-                console.print(f"[green]✓ AI返回错误分析 (尝试 {attempt})[/green]")
+                console.print(f"[green]✓ AI returned error analysis (attempt {attempt})[/green]")
                 
                 try:
                     analysis = json.loads(content)
                     return analysis
                 except json.JSONDecodeError:
-                    console.print(f"[yellow]警告: AI返回的不是有效JSON格式 (尝试 {attempt})[/yellow]")
+                    console.print(f"[yellow]Warning: AI returned invalid JSON format (attempt {attempt})[/yellow]")
                     if attempt < max_retries:
                         continue
                     else:
                         return None
                         
             except Exception as e:
-                console.print(f"[yellow]⚠ 错误分析尝试 {attempt} 失败: {e}[/yellow]")
+                console.print(f"[yellow]⚠ Error analysis attempt {attempt} failed: {e}[/yellow]")
                 if attempt < max_retries:
-                    console.print(f"[blue]等待 2 秒后重试...[/blue]")
+                    console.print(f"[blue]Waiting 2 seconds before retry...[/blue]")
                     import time
                     time.sleep(2)
                 else:
-                    console.print(f"[red]✗ 经过 {max_retries} 次尝试后仍然失败[/red]")
+                    console.print(f"[red]✗ After {max_retries} attempts still failed[/red]")
         
         return None
     
     def _extract_info_from_text(self, text, tool_info):
-        """从文本中提取安装信息"""
-        # 简单的文本解析，提取可能的安装命令
+        """Extract installation information from text"""
+        # Simple text parsing, extract possible installation commands
         lines = text.split('\n')
         install_commands = []
-        description = tool_info.get("description", "渗透测试工具")
+        description = tool_info.get("description", "Penetration testing tool")
         
         for line in lines:
             line = line.strip()
@@ -221,7 +221,7 @@ class AIAgent:
             elif 'install' in line.lower() or 'download' in line.lower():
                 install_commands.append(line)
         
-        # 如果没有找到安装命令，使用工具信息中的默认命令
+        # If no installation commands found, use default commands from tool info
         if not install_commands:
             os_type = Config.OS_TYPE
             if os_type == "darwin":
@@ -236,7 +236,7 @@ class AIAgent:
             "verify_command": tool_info.get("verify_command", f"{tool_info.get('name', 'tool')} --version"),
             "description": description,
             "dependencies": [],
-            "notes": "AI返回的信息格式异常，使用默认安装命令",
+            "notes": "AI returned information format exception, using default installation commands",
             "fallback_commands": [],
             "is_default_plan": False
         }

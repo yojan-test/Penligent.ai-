@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AI自动化安装渗透测试工具
-支持三种安装模式：单个工具、默认工具列表、自定义工具列表
+AI automated installation of penetration testing tools
+Supports three installation modes: single tool, default tool list, custom tool list
 """
 
 import sys
@@ -17,61 +17,61 @@ from tool_installer import ToolInstaller
 console = Console()
 
 def print_banner():
-    """打印程序横幅"""
+    """Print program banner"""
     banner = """
 [bold blue]╔══════════════════════════════════════════════════════════════╗[/bold blue]
-[bold blue]║                AI渗透测试工具自动安装器                      ║[/bold blue]
+[bold blue]║              AI Penetration Testing Tool Auto Installer            ║[/bold blue]
 [bold blue]║              AI Penetration Tools Auto Installer            ║[/bold blue]
 [bold blue]╚══════════════════════════════════════════════════════════════╝[/bold blue]
     """
     console.print(banner)
 
 def print_help():
-    """打印帮助信息"""
+    """Print help information"""
     help_text = """
-[bold]使用方法:[/bold]
+[bold]Usage:[/bold]
 
-1. 安装单个工具:
-   python main.py install <工具名称>
-   例如: python main.py install nmap
+1. Install single tool:
+   python main.py install <tool_name>
+   Example: python main.py install nmap
 
-2. 安装默认工具列表:
+2. Install default tool list:
    python main.py install-default
 
-3. 从文件安装工具:
-   python main.py install-file <文件路径>
-   例如: python main.py install-file tools.txt
+3. Install tools from file:
+   python main.py install-file <file_path>
+   Example: python main.py install-file tools.txt
 
-4. 显示已安装的工具:
+4. Show installed tools:
    python main.py list
 
-5. 显示支持的工具:
+5. Show supported tools:
    python main.py show-tools
 
-6. 显示帮助信息:
+6. Show help information:
    python main.py --help
 
-[bold]支持的工具:[/bold]
+[bold]Supported Tools:[/bold]
 nmap, masscan, gobuster, sqlmap, dirsearch, wfuzz, whois, 
 dig, traceroute, netcat, curl, amass, theHarvester, 
 nikto, sslyze
 
-[bold]注意事项:[/bold]
-- 需要设置 OPENAI_API_KEY 环境变量
-- 某些工具可能需要管理员权限
-- 安装过程会显示详细的命令执行信息
-- 支持错误自动分析和解决方案
+[bold]Notes:[/bold]
+- Need to set OPENAI_API_KEY environment variable
+- Some tools may require administrator privileges
+- Installation process will show detailed command execution information
+- Supports automatic error analysis and solutions
     """
-    console.print(Panel(help_text, title="帮助信息", style="blue"))
+    console.print(Panel(help_text, title="Help Information", style="blue"))
 
 def show_supported_tools():
-    """显示支持的工具信息"""
-    console.print(Panel("支持的工具列表", style="green"))
+    """Show supported tools information"""
+    console.print(Panel("Supported Tools List", style="green"))
     
-    # 按分类显示工具
+    # Display tools by category
     categories = {}
     for tool_name, tool_info in Config.TOOLS_INFO.items():
-        category = tool_info.get("category", "其他")
+        category = tool_info.get("category", "Other")
         if category not in categories:
             categories[category] = []
         categories[category].append((tool_name, tool_info))
@@ -80,151 +80,151 @@ def show_supported_tools():
         console.print(f"\n[bold cyan]{category}:[/bold cyan]")
         
         table = Table(show_header=True, header_style="bold magenta")
-        table.add_column("工具名称", style="cyan", width=15)
-        table.add_column("描述", style="white", width=40)
-        table.add_column("安装方式", style="yellow", width=30)
+        table.add_column("Tool Name", style="cyan", width=15)
+        table.add_column("Description", style="white", width=40)
+        table.add_column("Installation Method", style="yellow", width=30)
         
         for tool_name, tool_info in tools:
-            # 获取当前系统的安装方式
+            # Get installation method for current system
             if Config.OS_TYPE == "darwin":
-                install_cmd = tool_info.get("macos", "手动安装")
+                install_cmd = tool_info.get("macos", "Manual installation")
             elif Config.OS_TYPE == "linux":
-                install_cmd = tool_info.get("linux", "手动安装")
+                install_cmd = tool_info.get("linux", "Manual installation")
             elif Config.OS_TYPE == "windows":
-                install_cmd = tool_info.get("windows", "手动安装")
+                install_cmd = tool_info.get("windows", "Manual installation")
             else:
-                install_cmd = "手动安装"
+                install_cmd = "Manual installation"
             
             table.add_row(
                 tool_name,
-                tool_info.get("description", "无描述"),
+                tool_info.get("description", "No description"),
                 install_cmd
             )
         
         console.print(table)
 
 def check_environment():
-    """检查环境配置"""
-    console.print(Panel("检查环境配置", style="blue"))
+    """Check Environment Configuration"""
+    console.print(Panel("Check Environment Configuration", style="blue"))
     
-    # 检查OpenAI API Key
+    # Check OpenAI API Key
     if not Config.OPENAI_API_KEY:
-        console.print("[yellow]⚠ 未设置 OPENAI_API_KEY 环境变量[/yellow]")
-        console.print("[yellow]将使用预定义的默认安装方案[/yellow]")
-        console.print("建议设置环境变量以获得最佳体验: export OPENAI_API_KEY='your-api-key'")
+        console.print("[yellow]⚠ OPENAI_API_KEY environment variable not set[/yellow]")
+        console.print("[yellow]Will use predefined default installation plan[/yellow]")
+        console.print("Recommend setting environment variable for best experience: export OPENAI_API_KEY='your-api-key'")
     else:
-        console.print("[green]✓ OpenAI API密钥已设置[/green]")
+        console.print("[green]✓ OpenAI API key is set[/green]")
     
-    # 检查操作系统
-    console.print(f"[green]✓ 操作系统: {Config.OS_TYPE} {Config.OS_VERSION}[/green]")
+    # Check operating system
+    console.print(f"[green]✓ Operating System: {Config.OS_TYPE} {Config.OS_VERSION}[/green]")
     
-    # 检查包管理器
+    # Check package manager
     package_manager = Config.PACKAGE_MANAGERS.get(Config.OS_TYPE, "unknown")
-    console.print(f"[green]✓ 包管理器: {package_manager}[/green]")
+    console.print(f"[green]✓ Package Manager: {package_manager}[/green]")
     
-    # 检查安装目录
+    # Check installation directory
     install_dir = Path(Config.INSTALL_DIR)
     if install_dir.exists():
-        console.print(f"[green]✓ 安装目录: {install_dir} (已存在)[/green]")
+        console.print(f"[green]✓ Installation Directory: {install_dir} (exists)[/green]")
     else:
-        console.print(f"[yellow]⚠ 安装目录: {install_dir} (将自动创建)[/yellow]")
+        console.print(f"[yellow]⚠ Installation Directory: {install_dir} (will be created automatically)[/yellow]")
     
-    # 显示支持的工具数量
-    console.print(f"[green]✓ 支持的工具数量: {len(Config.TOOLS_INFO)}[/green]")
+    # Display number of supported tools
+    console.print(f"[green]✓ Number of supported tools: {len(Config.TOOLS_INFO)}[/green]")
     
     return True
 
 def install_single_tool(tool_name):
-    """安装单个工具"""
+    """Install single tool"""
     if not check_environment():
         return False
     
-    # 检查工具是否支持
+    # Check if tool is supported
     if tool_name not in Config.TOOLS_INFO:
-        console.print(f"[red]错误: 工具 {tool_name} 不在支持列表中[/red]")
-        console.print(f"支持的工具: {', '.join(Config.TOOLS_INFO.keys())}")
+        console.print(f"[red]Error: Tool {tool_name} not in supported list[/red]")
+        console.print(f"Supported tools: {', '.join(Config.TOOLS_INFO.keys())}")
         return False
     
     installer = ToolInstaller()
     return installer.install_single_tool(tool_name)
 
 def install_default_tools():
-    """安装默认工具列表"""
+    """Install default tools list"""
     if not check_environment():
         return False
     
-    # 显示将要安装的工具
-    console.print(f"\n[bold]将要安装 {len(Config.DEFAULT_TOOLS)} 个工具:[/bold]")
+    # Display tools to be installed
+    console.print(f"\n[bold]Will install {len(Config.DEFAULT_TOOLS)} tools:[/bold]")
     for i, tool_name in enumerate(Config.DEFAULT_TOOLS, 1):
         tool_info = Config.TOOLS_INFO.get(tool_name, {})
-        category = tool_info.get("category", "其他")
+        category = tool_info.get("category", "Other")
         console.print(f"  {i:2d}. [cyan]{tool_name}[/cyan] - [yellow]{category}[/yellow]")
     
-    # 询问用户确认
-    console.print("\n[yellow]是否开始安装？(y/n):[/yellow]")
+    # Ask user for confirmation
+    console.print("\n[yellow]Start installation? (y/n):[/yellow]")
     try:
         user_input = input().lower().strip()
-        if user_input not in ['y', 'yes', '是', '']:
-            console.print("[yellow]用户取消安装[/yellow]")
+        if user_input not in ['y', 'yes', "是", '']:
+            console.print("[yellow]User cancelled installation[/yellow]")
             return False
     except KeyboardInterrupt:
-        console.print("\n[yellow]用户取消安装[/yellow]")
+        console.print("\n[yellow]User cancelled installation[/yellow]")
         return False
     
     installer = ToolInstaller()
     return installer.install_default_tools()
 
 def install_from_file(file_path):
-    """从文件安装工具"""
+    """Install tools from file"""
     if not check_environment():
         return False
     
-    # 检查文件是否存在
+    # Check if file exists
     if not Path(file_path).exists():
-        console.print(f"[red]错误: 文件不存在 {file_path}[/red]")
+        console.print(f"[red]Error: File does not exist {file_path}[/red]")
         return False
     
     installer = ToolInstaller()
     return installer.install_from_file(file_path)
 
 def list_installed_tools():
-    """显示已安装的工具"""
+    """Show installed tools"""
     installer = ToolInstaller()
     installer.show_installed_tools()
 
 def main():
-    """主函数"""
+    """Main function"""
     parser = argparse.ArgumentParser(
-        description="AI自动化安装渗透测试工具",
+        description="AI automated installation of penetration testing tools",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-示例:
-  python main.py install nmap                    # 安装nmap
-  python main.py install-default                 # 安装默认工具列表
-  python main.py install-file tools.txt          # 从文件安装工具
-  python main.py list                            # 显示已安装的工具
-  python main.py show-tools                      # 显示支持的工具
+Examples:
+  python main.py install nmap                    # Install nmap
+  python main.py install-default                 # Install default tools list
+  python main.py install-file tools.txt          # Install tools from file
+  python main.py list                            # Show installed tools
+  python main.py show-tools                      # Show supported tools
         """
     )
     
-    subparsers = parser.add_subparsers(dest='command', help='可用命令')
+    subparsers = parser.add_subparsers(dest='command', help='Available commands')
     
-    # 安装单个工具
-    install_parser = subparsers.add_parser('install', help='安装单个工具')
-    install_parser.add_argument('tool_name', help='工具名称')
+    # Install single tool
+    install_parser = subparsers.add_parser('install', help='Install single tool')
+    install_parser.add_argument('tool_name', help='Tool Name')
     
-    # 安装默认工具
-    subparsers.add_parser('install-default', help='安装默认工具列表')
+    # Install default tools
+    subparsers.add_parser('install-default', help='Install default tools list')
     
-    # 从文件安装
-    file_parser = subparsers.add_parser('install-file', help='从文件安装工具')
-    file_parser.add_argument('file_path', help='工具列表文件路径')
+    # Install from file
+    file_parser = subparsers.add_parser('install-file', help='Install tools from file')
+    file_parser.add_argument('file_path', help='Tool list file path')
     
-    # 显示已安装工具
-    subparsers.add_parser('list', help='显示已安装的工具')
+    # Show installed tools
+    subparsers.add_parser('list', help='Show installed tools')
     
-    # 显示支持的工具
-    subparsers.add_parser('show-tools', help='显示支持的工具列表')
+    # Show supported tools
+    subparsers.add_parser('show-tools', help='Show supported tools list')
     
     args = parser.parse_args()
     
@@ -237,25 +237,25 @@ def main():
         if args.command == 'install':
             success = install_single_tool(args.tool_name)
             if success:
-                console.print(f"\n[green]✓ {args.tool_name} 安装完成！[/green]")
+                console.print(f"\n[green]✓ {args.tool_name} installation completed![/green]")
             else:
-                console.print(f"\n[red]✗ {args.tool_name} 安装失败！[/red]")
+                console.print(f"\n[red]✗ {args.tool_name} installation failed![/red]")
                 sys.exit(1)
         
         elif args.command == 'install-default':
             success_count, total_count = install_default_tools()
             if success_count > 0:
-                console.print(f"\n[green]✓ 批量安装完成！成功: {success_count}/{total_count}[/green]")
+                console.print(f"\n[green]✓ Batchinstallation completed!Success: {success_count}/{total_count}[/green]")
             else:
-                console.print("\n[red]✗ 批量安装失败！[/red]")
+                console.print("\n[red]✗ Batchinstallation failed![/red]")
                 sys.exit(1)
         
         elif args.command == 'install-file':
             success_count, total_count = install_from_file(args.file_path)
             if success_count > 0:
-                console.print(f"\n[green]✓ 文件安装完成！成功: {success_count}/{total_count}[/green]")
+                console.print(f"\n[green]✓ Fileinstallation completed!Success: {success_count}/{total_count}[/green]")
             else:
-                console.print("\n[red]✗ 文件安装失败！[/red]")
+                console.print("\n[red]✗ Fileinstallation failed![/red]")
                 sys.exit(1)
         
         elif args.command == 'list':
@@ -265,10 +265,10 @@ def main():
             show_supported_tools()
         
     except KeyboardInterrupt:
-        console.print("\n[yellow]用户中断操作[/yellow]")
+        console.print("\n[yellow]User interrupted operation[/yellow]")
         sys.exit(1)
     except Exception as e:
-        console.print(f"\n[red]程序执行异常: {e}[/red]")
+        console.print(f"\n[red]Program execution exception: {e}[/red]")
         sys.exit(1)
 
 if __name__ == "__main__":

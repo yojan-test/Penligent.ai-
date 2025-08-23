@@ -1,237 +1,237 @@
 import os
 import platform
 
-# 系统配置
+# System configuration
 class Config:
-    # OpenAI配置
+    # OpenAI configuration
     OPENAI_API_KEY = os.getenv('OPENAI_API_KEY', '')
     OPENAI_MODEL = "gpt-4"
     
-    # 安装配置
+    # Installation configuration
     INSTALL_DIR = os.path.expanduser("~/penetration_tools")
     LOG_DIR = os.path.join(os.getcwd(), "logs")
     CONFIG_FILE = os.path.join(os.getcwd(), "tools_config.json")
     
-    # 系统信息
+    # System information
     OS_TYPE = platform.system().lower()
     OS_VERSION = platform.version()
     
-    # 工具信息配置 - 支持的渗透测试工具定义
+    # Tool information configuration - Supported penetration testing tools definition
     TOOLS_INFO = {
         "nmap": {
             "name": "nmap",
-            "description": "网络发现和安全审计工具",
+            "description": "Network discovery and security audit tool",
             "macos": "brew install nmap",
             "linux": "apt update && apt install -y nmap",
             "windows": "https://nmap.org/download.html",
             "verify_command": "nmap --version",
-            "category": "网络扫描"
+            "category": "Network Scanning"
         },
         "masscan": {
             "name": "masscan",
-            "description": "快速端口扫描器",
+            "description": "Fast port scanner",
             "macos": "brew install masscan",
             "linux": "apt update && apt install -y masscan",
             "windows": "https://github.com/robertdavidgraham/masscan/releases",
             "verify_command": "masscan --version",
-            "category": "网络扫描"
+            "category": "Network Scanning"
         },
         "gobuster": {
             "name": "gobuster",
-            "description": "目录/文件爆破工具",
+            "description": "Directory/file brute-force tool",
             "macos": "brew install gobuster",
             "linux": "apt update && apt install -y gobuster",
             "windows": "https://github.com/OJ/gobuster/releases",
             "verify_command": "gobuster version",
-            "category": "Web应用测试"
+            "category": "Web Application Testing"
         },
         "sqlmap": {
             "name": "sqlmap",
-            "description": "自动化SQL注入工具",
+            "description": "Automated SQL injection tool",
             "macos": "brew install sqlmap",
             "linux": "apt update && apt install -y sqlmap",
             "windows": "pip install sqlmap",
             "verify_command": "sqlmap --version",
-            "category": "Web应用测试"
+            "category": "Web Application Testing"
         },
         "dirsearch": {
             "name": "dirsearch",
-            "description": "Web路径扫描器",
+            "description": "Web path scanner",
             "macos": "brew install dirac",
             "linux": "apt update && apt install -y dirsearch",
             "windows": "pip install dirsearch",
             "verify_command": "dirsearch --version",
-            "category": "Web应用测试"
+            "category": "Web Application Testing"
         },
         "wfuzz": {
             "name": "wfuzz",
-            "description": "Web应用模糊测试工具",
+            "description": "Web application fuzzing tool",
             "macos": "pip install wfuzz",
             "linux": "apt update && apt install -y wfuzz",
             "windows": "pip install wfuzz",
             "verify_command": "wfuzz --version",
-            "category": "Web应用测试"
+            "category": "Web Application Testing"
         },
         "whois": {
             "name": "whois",
-            "description": "域名信息查询工具",
+            "description": "Domain information query tool",
             "macos": "brew install whois",
             "linux": "apt update && apt install -y whois",
             "windows": "https://learn.microsoft.com/sysinternals/downloads/whois",
             "verify_command": "whois --version",
-            "category": "信息收集"
+            "category": "Information Gathering"
         },
         "dig": {
             "name": "dig",
-            "description": "DNS查询工具",
+            "description": "DNS query tool",
             "macos": "brew install bind",
             "linux": "apt update && apt install -y dnsutils",
             "windows": "https://www.isc.org/download/",
             "verify_command": "dig -v",
-            "category": "信息收集"
+            "category": "Information Gathering"
         },
         "traceroute": {
             "name": "traceroute",
-            "description": "路由跟踪工具",
+            "description": "Route tracing tool",
             "macos": "brew install --cask openvisualtraceroute",
             "linux": "apt update && apt install -y traceroute",
-            "windows": "内置工具 tracert",
+            "windows": "Built-in tool tracert",
             "verify_command": "traceroute --version",
-            "category": "网络工具"
+            "category": "Network Tools"
         },
         "netcat": {
             "name": "netcat",
-            "description": "网络工具集",
+            "description": "Network toolkit",
             "macos": "brew install netcat",
             "linux": "apt update && apt install -y netcat-openbsd",
             "windows": "https://eternallybored.org/misc/netcat/",
             "verify_command": "nc -h",
-            "category": "网络工具"
+            "category": "Network Tools"
         },
         "curl": {
             "name": "curl",
-            "description": "HTTP客户端工具",
+            "description": "HTTP client tool",
             "macos": "brew install curl",
             "linux": "apt update && apt install -y curl",
             "windows": "https://curl.se/windows/",
             "verify_command": "curl --version",
-            "category": "网络工具"
+            "category": "Network Tools"
         },
         "amass": {
             "name": "amass",
-            "description": "子域名枚举工具",
+            "description": "Subdomain enumeration tool",
             "macos": "brew install amass",
             "linux": "apt update && apt install -y amass",
             "windows": "https://github.com/OWASP/Amass/releases/latest",
             "verify_command": "amass version",
-            "category": "信息收集"
+            "category": "Information Gathering"
         },
         "theHarvester": {
             "name": "theHarvester",
-            "description": "邮箱和域名收集工具",
+            "description": "Email and domain collection tool",
             "macos": "brew install theharvester",
             "linux": "apt update && apt install -y theharvester",
             "windows": "pip install theharvester",
             "verify_command": "theHarvester --version",
-            "category": "信息收集"
+            "category": "Information Gathering"
         },
         "nikto": {
             "name": "nikto",
-            "description": "Web服务器扫描器",
+            "description": "Web server scanner",
             "macos": "brew install nikto",
             "linux": "apt update && apt install -y nikto",
             "windows": "perl nikto.pl",
             "verify_command": "nikto -Version",
-            "category": "Web应用测试"
+            "category": "Web Application Testing"
         },
         "sslyze": {
             "name": "sslyze",
-            "description": "SSL/TLS配置分析工具",
+            "description": "SSL/TLS configuration analysis tool",
             "macos": "pip install sslyze",
             "linux": "apt update && apt install -y sslyze",
             "windows": "pip install sslyze",
             "verify_command": "sslyze --version",
-            "category": "SSL/TLS测试"
+            "category": "SSL/TLS Testing"
         }
     }
     
-    # 默认工具列表（按优先级排序）
+    # Default tools list (sorted by priority)
     DEFAULT_TOOLS = [
-        "nmap",        # 基础网络扫描
-        "curl",        # 基础网络工具
-        "dig",         # DNS工具
-        "whois",       # 域名信息
-        "netcat",      # 网络工具
-        "masscan",     # 快速扫描
-        "gobuster",    # 目录爆破
-        "sqlmap",      # SQL注入
-        "dirsearch",   # 路径扫描
-        "wfuzz",       # 模糊测试
-        "amass",       # 子域名枚举
-        "theHarvester", # 信息收集
-        "nikto",       # Web扫描
-        "sslyze",      # SSL测试
-        "traceroute"   # 路由跟踪
+        "nmap",        # Basic Network Scanning
+        "curl",        # Basic Network Tools
+        "dig",         # DNS tools
+        "whois",       # Domain information
+        "netcat",      # Network Tools
+        "masscan",     # Fast scanning
+        "gobuster",    # Directory brute-force
+        "sqlmap",      # SQL injection
+        "dirsearch",   # Path scanning
+        "wfuzz",       # Fuzzing
+        "amass",       # Subdomain enumeration
+        "theHarvester", # Information Gathering
+        "nikto",       # Web scanning
+        "sslyze",      # SSL testing
+        "traceroute"   # Route tracing
     ]
     
-    # 包管理器映射
+    # Package manager mapping
     PACKAGE_MANAGERS = {
         "darwin": "brew",  # macOS
         "linux": "apt",    # Ubuntu/Debian
         "windows": "choco" # Windows
     }
     
-    # 提示词模板
+    # Prompt templates
     INSTALL_PROMPT_TEMPLATE = """
-你是一个专业的渗透测试工具安装专家。请根据以下信息，为指定的渗透测试工具生成安装命令和步骤：
+You are a professional penetration testing tool installation expert. Please generate installation commands and steps for the specified penetration testing tool based on the following information:
 
-工具名称: {tool_name}
-工具描述: {tool_description}
-操作系统: {os_type} {os_version}
-包管理器: {package_manager}
-推荐安装命令: {recommended_command}
+Tool name: {tool_name}
+Tool description: {tool_description}
+Operating system: {os_type} {os_version}
+Package manager: {package_manager}
+Recommended installation command: {recommended_command}
 
-请提供：
-1. 安装命令（优先使用推荐的安装命令）
-2. 安装后的验证命令
-3. 可能遇到的问题和解决方案
-4. 工具的基本描述
+Please provide:
+1. Installation commands (prioritize using recommended installation commands)
+2. Verification commands after installation
+3. Possible problems and solutions
+4. Basic description of the tool
 
-请以JSON格式返回：
+Please return in JSON format:
 {{
-    "install_commands": ["命令1", "命令2"],
-    "verify_command": "验证命令",
-    "description": "工具描述",
-    "dependencies": ["依赖1", "依赖2"],
-    "notes": "注意事项",
-    "fallback_commands": ["备用命令1", "备用命令2"]
+    "install_commands": ["command1", "command2"],
+    "verify_command": "verification command",
+    "description": "tool description",
+    "dependencies": ["dependency1", "dependency2"],
+    "notes": "notes",
+    "fallback_commands": ["fallback command1", "fallback command2"]
 }}
 """
 
     ERROR_ANALYSIS_PROMPT = """
-安装过程中遇到以下错误，请分析并提供解决方案：
+The following error was encountered during installation, please analyze and provide solutions:
 
-工具名称: {tool_name}
-工具描述: {tool_description}
-错误信息: {error_message}
-操作系统: {os_type}
-包管理器: {package_manager}
-推荐安装命令: {recommended_command}
+Tool name: {tool_name}
+Tool description: {tool_description}
+Error message: {error_message}
+Operating system: {os_type}
+Package manager: {package_manager}
+Recommended installation command: {recommended_command}
 
-请分析错误原因并提供：
-1. 错误分析
-2. 解决方案
-3. 新的安装命令
-4. 备用安装方案
+Please analyze the error cause and provide:
+1. Error analysis
+2. Solution
+3. New installation commands
+4. Fallback installation plan
 
-请以JSON格式返回：
+Please return in JSON format:
 {{
-    "error_analysis": "错误分析",
-    "solution": "解决方案",
-    "new_install_commands": ["新命令1", "新命令2"],
-    "fallback_commands": ["备用命令1", "备用命令2"],
-    "additional_steps": ["额外步骤1", "额外步骤2"],
-    "manual_installation": "手动安装说明"
+    "error_analysis": "error analysis",
+    "solution": "solution",
+    "new_install_commands": ["new command1", "new command2"],
+    "fallback_commands": ["fallback command1", "fallback command2"],
+    "additional_steps": ["additional step1", "additional step2"],
+    "manual_installation": "manual installation instructions"
 }}
 """
 
