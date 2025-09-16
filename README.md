@@ -1,3 +1,40 @@
+# Penligent.ai - AI2PentestTool
+
+200+ Seamless Integrations with Leading Security & Pentesting Tools
+
+Our AI pentesting platform, powered by Peligent.ai, delivers over 200+ tool integrations to streamline your entire security testing workflow. With built-in support for the most trusted AI pentest tools, you can run reconnaissance, vulnerability scanning, and exploitation directly—without leaving our unified console.
+
+Whether you’re a security engineer, penetration tester, or red team operator, our AI pentesting automation allows you to launch, control, and manage industry-standard tools with ease.
+
+Representative supported tools include:
+
+Nmap
+
+SQLMap
+
+Dig
+
+Burp Suite
+
+Metasploit
+
+Nikto
+
+OpenVAS
+
+Hydra
+
+John the Ripper
+
+Wireshark
+
+Aircrack-ng
+
+OWASP ZAP
+
+…
+
+and the list keeps growing, ensuring Penligent stays at the forefront of every AI pentest tool integration.
 # AI2PentestTool
 Use AI to install penetration testing tool suites in one click.
 
