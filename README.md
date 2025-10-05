@@ -75,6 +75,7 @@ This is a professional penetration testing tool automatic installer designed wit
 ```bash
 # Clone project
 git clone https://github.com/penligent/AI2PentestTool.git
+mkdir tools-new
 cd tools-new
 
 # Install Python dependencies
